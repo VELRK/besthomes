@@ -5,7 +5,7 @@ GitHub: https://github.com/VELRK/besthomes
 
 SSH port is **65002**. Host, user, path, and private key are set directly in `.github/workflows/deploy-hostinger.yml`. GitHub Secrets are not used.
 
-**Important:** Use the **server hostname** from hPanel SSH Access (e.g. `srv1124.hstgr.io`), not the website domain IP. The domain A record (`besthomedevelopers.co.in`) points to a different IP that does not accept SSH on 65002.
+**Important:** Use the **server hostname** from hPanel SSH Access (e.g. `185.224.137.104`), not the website domain IP. The domain A record (`besthomedevelopers.co.in`) points to a different IP that does not accept SSH on 65002.
 
 ---
 
@@ -19,7 +19,7 @@ SSH port is **65002**. Host, user, path, and private key are set directly in `.g
 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAheRrJJStprro8Oa+oKsxD6ZtEJ37WEIUK9Aq8syeMP github-actions-besthomes-hostinger
 ```
 
-If SSH hostname in hPanel differs from `srv1124.hstgr.io`, update `REMOTE_HOST` in the workflow.
+If SSH hostname in hPanel differs from `185.224.137.104`, update `REMOTE_HOST` in the workflow.
 
 ---
 
@@ -27,7 +27,7 @@ If SSH hostname in hPanel differs from `srv1124.hstgr.io`, update `REMOTE_HOST` 
 
 ```
 Host hostinger-besthomes
-  HostName srv1124.hstgr.io
+  HostName 185.224.137.104
   User u221026474
   Port 65002
   IdentityFile C:\Users\shoba\.ssh\besthomes_hostinger
