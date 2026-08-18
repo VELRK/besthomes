@@ -1,0 +1,35 @@
+# Disable directory browsing
+Options -Indexes
+
+# Serve React frontend first; PHP only for api/admin
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+	Options +FollowSymlinks
+	RewriteEngine On
+
+	# Bare hashed filenames → look up in uploads/blogs, projects, gallery, etc.
+	RewriteRule ^([a-f0-9]{16}_[0-9]+\.(png|jpe?g|gif|webp))$ serve-upload.php?f=$1 [L,NC,QSA]
+
+	# Never rewrite uploaded images or frontend assets
+	RewriteRule ^(uploads|assets)/ - [L]
+	RewriteRule \.(js|css|png|jpe?g|gif|webp|svg|ico|woff2|woff|ttf|eot|map|json|html)$ - [L]
+
+	# Existing files
+	RewriteCond %{REQUEST_FILENAME} -f [OR]
+	RewriteCond %{REQUEST_FILENAME} -d
+	RewriteRule ^ - [L]
+
+	# CodeIgniter: API + Admin only
+	RewriteRule ^api(/.*)?$ index.php/api$1 [L,NC,QSA]
+	RewriteRule ^admin(/.*)?$ index.php/admin$1 [L,NC,QSA]
+
+	# Frontend SPA (React build)
+	RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+	ErrorDocument 404 index.html
+</IfModule>
+
+ServerSignature Off

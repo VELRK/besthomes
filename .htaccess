@@ -1,0 +1,23 @@
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Hide application folders from the web
+    RewriteRule ^(app|writable|vendor|tests|database)(/|$) - [F,L]
+
+    # Do not rewrite URLs that are already inside /public/ (prevents 500 loop)
+    RewriteRule ^public/ - [L]
+
+    # Bare hashed filenames (blog/project/gallery images)
+    RewriteRule ^([a-f0-9]{16}_[0-9]+\.(png|jpe?g|gif|webp))$ public/serve-upload.php?f=$1 [L,NC,QSA]
+
+    # Serve real files from public/
+    RewriteCond %{DOCUMENT_ROOT}/public/$1 -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}/public/$1 -d
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Domain root → public/
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

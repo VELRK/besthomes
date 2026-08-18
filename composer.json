@@ -1,0 +1,29 @@
+{
+    "name": "besthomes/api",
+    "description": "Best Homes Developers - CodeIgniter 4 Backend",
+    "license": "MIT",
+    "type": "project",
+    "require": {
+        "php": "^7.4 || ^8.0",
+        "ext-intl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-mysqli": "*",
+        "laminas/laminas-escaper": "^2.9",
+        "psr/log": "^1.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "CodeIgniter\\": "vendor/codeigniter4/framework/system/",
+            "Config\\": "app/Config/",
+            "App\\": "app/"
+        },
+        "exclude-from-classmap": [
+            "**/Database/Migrations/**"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}
