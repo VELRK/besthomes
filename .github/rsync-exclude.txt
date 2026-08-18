@@ -9,8 +9,6 @@ writable/session/
 writable/debugbar/
 writable/uploads/
 public/uploads/
-public/assets/
-public/index.html
 vendor/
 node_modules/
 .env

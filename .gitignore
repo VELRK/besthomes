@@ -122,10 +122,6 @@ nb-configuration.xml
 # Visual Studio Code
 .vscode/
 
-# Frontend build (upload manually to public/ on server)
-public/index.html
-public/assets/
-
 # Local Hostinger upload bundle
 server-upload/
 

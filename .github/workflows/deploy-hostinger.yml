@@ -14,7 +14,7 @@ jobs:
 
       - name: Deploy via rsync over SSH
         uses: easingthemes/ssh-deploy@v5.1.0
-        env:
+        with:
           SSH_PRIVATE_KEY: |
             -----BEGIN OPENSSH PRIVATE KEY-----
             b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
@@ -24,13 +24,14 @@ jobs:
             ZtEJ37WEIUK9Aq8syeMPAAAAImdpdGh1Yi1hY3Rpb25zLWJlc3Rob21lcy1ob3N0aW5nZX
             IBAgM=
             -----END OPENSSH PRIVATE KEY-----
-          REMOTE_HOST: besthomedevelopers.co.in
+          REMOTE_HOST: 88.222.243.84
           REMOTE_USER: u221026474
-          REMOTE_PORT: 65002
+          REMOTE_PORT: "65002"
+          SSH_CMD_ARGS: "-o StrictHostKeyChecking=no -o AddressFamily=inet -4"
           ARGS: "-rlgoDzvc"
           SOURCE: "./"
           TARGET: /home/u221026474/domains/besthomedevelopers.co.in/public_html
-          EXCLUDE: "/.git/, /.github/, /server-upload/, /writable/cache/, /writable/logs/, /writable/session/, /writable/debugbar/, /public/uploads/, /public/assets/, /public/index.html, /vendor/, /app/Config/Database.php"
+          EXCLUDE: "/.git/, /.github/, /server-upload/, /writable/cache/, /writable/logs/, /writable/session/, /writable/debugbar/, /public/uploads/, /vendor/, /app/Config/Database.php"
           SCRIPT_AFTER: |
             cd /home/u221026474/domains/besthomedevelopers.co.in/public_html
             if command -v composer >/dev/null 2>&1; then
