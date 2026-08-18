@@ -24,7 +24,7 @@ jobs:
             ZtEJ37WEIUK9Aq8syeMPAAAAImdpdGh1Yi1hY3Rpb25zLWJlc3Rob21lcy1ob3N0aW5nZX
             IBAgM=
             -----END OPENSSH PRIVATE KEY-----
-          REMOTE_HOST: 88.222.243.84
+          REMOTE_HOST: srv1124.hstgr.io
           REMOTE_USER: u221026474
           REMOTE_PORT: "65002"
           SSH_CMD_ARGS: "-o StrictHostKeyChecking=no -o AddressFamily=inet -4"
