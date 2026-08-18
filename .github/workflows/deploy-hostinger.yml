@@ -15,16 +15,24 @@ jobs:
       - name: Deploy via rsync over SSH
         uses: easingthemes/ssh-deploy@v5.1.0
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
-          REMOTE_HOST: ${{ secrets.HOSTINGER_HOST }}
-          REMOTE_USER: ${{ secrets.HOSTINGER_USER }}
-          REMOTE_PORT: ${{ secrets.HOSTINGER_PORT }}
+          SSH_PRIVATE_KEY: |
+            -----BEGIN OPENSSH PRIVATE KEY-----
+            b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
+            QyNTUxOQAAACAIXkaySUraa66PDmvqCrMQ+mbRCd+1hCFCvQKvLMnjDwAAAKhddCUjXXQl
+            IwAAAAtzc2gtZWQyNTUxOQAAACAIXkaySUraa66PDmvqCrMQ+mbRCd+1hCFCvQKvLMnjDw
+            AAAEDXTc+WKCQo6mq9qKvq+eOkxEvKbNVicJBSBQpX+Po+8QheRrJJStprro8Oa+oKsxD6
+            ZtEJ37WEIUK9Aq8syeMPAAAAImdpdGh1Yi1hY3Rpb25zLWJlc3Rob21lcy1ob3N0aW5nZX
+            IBAgM=
+            -----END OPENSSH PRIVATE KEY-----
+          REMOTE_HOST: besthomedevelopers.co.in
+          REMOTE_USER: u221026474
+          REMOTE_PORT: 65002
           ARGS: "-rlgoDzvc"
           SOURCE: "./"
-          TARGET: ${{ secrets.HOSTINGER_PATH }}
+          TARGET: /home/u221026474/domains/besthomedevelopers.co.in/public_html
           EXCLUDE: "/.git/, /.github/, /server-upload/, /writable/cache/, /writable/logs/, /writable/session/, /writable/debugbar/, /public/uploads/, /public/assets/, /public/index.html, /vendor/, /app/Config/Database.php"
           SCRIPT_AFTER: |
-            cd ${{ secrets.HOSTINGER_PATH }}
+            cd /home/u221026474/domains/besthomedevelopers.co.in/public_html
             if command -v composer >/dev/null 2>&1; then
               composer install --no-dev --no-interaction --optimize-autoloader || true
             fi

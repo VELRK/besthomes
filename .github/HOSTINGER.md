@@ -1,73 +1,50 @@
 # Hostinger SSH + GitHub deploy
 
-Live site: https://besthomedevelopers.co.in/
-
+Live site: https://besthomedevelopers.co.in/  
 GitHub: https://github.com/VELRK/besthomes
 
-Hostinger SSH uses **port 65002**, not 22.
+SSH port is **65002**. Host, user, path, and private key are set directly in `.github/workflows/deploy-hostinger.yml`. GitHub Secrets are not used.
 
 ---
 
-## 1. Add the public key in Hostinger
+## 1. Add the public key in Hostinger (required once)
 
-1. Hostinger hPanel → **Advanced** → **SSH Access** (enable SSH if asked)
-2. Open **SSH Keys** / **Import key**
-3. Paste the public key from `C:\Users\shoba\.ssh\besthomes_hostinger.pub`
-4. Save
+1. hPanel → **Advanced** → **SSH Access** (enable SSH)
+2. **SSH Keys** → Import / Add
+3. Paste:
 
-Confirm the SSH hostname shown in hPanel (often `besthomedevelopers.co.in` or `ssh.hostinger.com`).
+```
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAheRrJJStprro8Oa+oKsxD6ZtEJ37WEIUK9Aq8syeMP github-actions-besthomes-hostinger
+```
 
----
-
-## 2. Add GitHub Actions secrets
-
-Repo → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**
-
-| Secret | Value |
-|--------|--------|
-| `HOSTINGER_HOST` | SSH hostname from hPanel (try `besthomedevelopers.co.in`) |
-| `HOSTINGER_USER` | `u221026474` |
-| `HOSTINGER_PORT` | `65002` |
-| `HOSTINGER_PATH` | `/home/u221026474/domains/besthomedevelopers.co.in/public_html` |
-| `HOSTINGER_SSH_KEY` | Full private key from `C:\Users\shoba\.ssh\besthomes_hostinger` (including `-----BEGIN` and `-----END`) |
-
-If `HOSTINGER_PATH` is wrong, check File Manager. Sometimes it is `/home/u221026474/public_html`.
+If SSH hostname in hPanel is not `besthomedevelopers.co.in`, change `REMOTE_HOST` in the workflow.
 
 ---
 
-## 3. Local SSH config (already added)
+## 2. Local SSH config
 
 ```
 Host hostinger-besthomes
   HostName besthomedevelopers.co.in
   User u221026474
   Port 65002
-  IdentityFile ~/.ssh/besthomes_hostinger
+  IdentityFile C:\Users\shoba\.ssh\besthomes_hostinger
 ```
 
-Test from PowerShell:
+Test:
 
 ```powershell
 ssh hostinger-besthomes
 ```
 
-Or:
-
-```powershell
-ssh -p 65002 -i $env:USERPROFILE\.ssh\besthomes_hostinger u221026474@besthomedevelopers.co.in
-```
-
 ---
 
-## 4. Pipeline
+## 3. Pipeline
 
-Every push to `main` runs `.github/workflows/deploy-hostinger.yml`.
+Push to `main` deploys automatically.
 
-It uploads PHP files over SSH and **does not overwrite**:
+It does not overwrite:
 
-- `app/Config/Database.php` (Hostinger DB password stays on the server)
-- `public/uploads/` (site images)
-- `public/index.html` and `public/assets/` (React build)
-- `vendor/` (Composer on the server if available)
-
-Keep Hostinger database settings only on the server. Do not put the DB password in GitHub.
+- `app/Config/Database.php`
+- `public/uploads/`
+- `public/index.html` and `public/assets/`
